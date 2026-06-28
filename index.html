@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Panel Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>☀️ Solar Panel Monitoring Dashboard</h1>
+  </header>
+
+  <main>
+    <div class="dashboard-grid">
+      <!-- Status Overview -->
+      <section class="card status-overview">
+        <h2>🔋 System Status</h2>
+        <div class="status-container">
+          <div class="status-indicator" id="status-indicator">
+            <div class="pulse"></div>
+            <span id="status-text">Checking...</span>
+          </div>
+          <div class="uptime">
+            <span>Uptime: </span>
+            <span id="uptime">--:--:--</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Metrics -->
+      <section class="card key-metrics">
+        <h2>⚡ Key Metrics</h2>
+        <div class="metrics-grid">
+          <div class="metric power-metric">
+            <div class="metric-icon">⚡</div>
+            <div class="metric-content">
+              <p>Current Power</p>
+              <span id="power">- W</span>
+              <small class="trend" id="power-trend"></small>
+            </div>
+          </div>
+          <div class="metric energy-metric">
+            <div class="metric-icon">🔋</div>
+            <div class="metric-content">
+              <p>Energy Today</p>
+              <span id="energy_kwh">- kWh</span>
+              <small class="efficiency" id="efficiency"></small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Data Grid -->
+      <section class="card live-data">
+        <h2>📊 Live Data</h2>
+        <div class="data-grid">
+          <div class="metric">
+            <p>Panel ID</p>
+            <span id="panel_id">-</span>
+          </div>
+          <div class="metric">
+            <p>Voltage</p>
+            <span id="voltage">- V</span>
+            <div class="progress-bar">
+              <div class="progress-fill" id="voltage-progress"></div>
+            </div>
+          </div>
+          <div class="metric">
+            <p>Current</p>
+            <span id="current">- A</span>
+            <div class="progress-bar">
+              <div class="progress-fill" id="current-progress"></div>
+            </div>
+          </div>
+          <div class="metric">
+            <p>Temperature</p>
+            <span id="temperature">- °C</span>
+            <div class="temp-indicator" id="temp-indicator"></div>
+          </div>
+          <div class="metric">
+            <p>Efficiency</p>
+            <span id="efficiency-percent">- %</span>
+          </div>
+          <div class="metric">
+            <p>Last Updated</p>
+            <span id="timestamp">-</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Performance Charts -->
+      <section class="card chart-section">
+        <div class="chart-header">
+          <h2>📈 Performance Chart</h2>
+          <div class="chart-controls">
+            <button class="chart-btn active" data-period="1h">1H</button>
+            <button class="chart-btn" data-period="24h">24H</button>
+            <button class="chart-btn" data-period="7d">7D</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="powerChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Statistics Panel -->
+      <section class="card stats-panel">
+        <h2>📋 Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Peak Power</span>
+            <span class="stat-value" id="peak-power">-- W</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Avg Power</span>
+            <span class="stat-value" id="avg-power">-- W</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Min Temp</span>
+            <span class="stat-value" id="min-temp">-- °C</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Max Temp</span>
+            <span class="stat-value" id="max-temp">-- °C</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>🌍 Powered by AWS IoT & DynamoDB</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
